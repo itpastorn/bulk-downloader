@@ -22,7 +22,7 @@ import sys
 import time
 from dataclasses import dataclass, asdict
 from pathlib import Path
-from typing import Iterable, Optional
+from typing import Optional
 from urllib.parse import urljoin, urlparse
 
 import requests
@@ -88,12 +88,18 @@ def extract_pdf_links(html: str, base_url: str) -> list[str]:
         # BeautifulSoup kan ge str eller en lista-lik struktur
         if isinstance(raw_href, str):
             href = raw_href.strip()
-        elif isinstance(raw_href, Sequence):
+        elif isinstance(raw_href, Sequence) and not isinstance(raw_href, (bytes, bytearray)):
             href = " ".join(str(x) for x in raw_href).strip()
         else:
             href = str(raw_href).strip()
 
         if not href:
+            continue
+
+        # Undvik skräplänkar
+        if href.startswith(("mailto:", "javascript:")):
+            continue
+        if href.startswith("#"):
             continue
  
         absolute = urljoin(base_url, href)
