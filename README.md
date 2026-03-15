@@ -1,5 +1,15 @@
 # Bulk Downloader
 
+UPDATE: This project is now closed. It has done its job!
+
+## Purpose
+
+Bulk download PDFs from an archive index page, organizing files by year and generating a manifest with checksums. Designed for offline preservation and research workflows.
+
+---
+
+## Description
+
 A Python script (`bulk-downloader.py`) for bulk downloading PDF issues from an index page (default: *New Wine Magazine* archive).
 
 The script:
